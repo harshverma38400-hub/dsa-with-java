@@ -41,35 +41,75 @@
 // insertion sort 
 
 
-import java.util.*;
-import java.io.*;
-public class sortingOne {
+// import java.util.*;
+// import java.io.*;
+// public class sortingOne {
 
-    public  static void insertion(int ar[]){
+//     public  static void insertion(int ar[]){
 
-        for(int i=1;i<ar.length;i++){
-            int j=i;
-        while(j>0 && ar[j]<ar[j-1]){
+//         for(int i=1;i<ar.length;i++){
+//             int j=i;
+//         while(j>0 && ar[j]<ar[j-1]){
 
-            // swapping
+//             // swapping
 
-            int temp = ar[j];
-            ar[j]=ar[j-1];
-            ar[j-1]=temp;
-            j--;
-        }
-        }
+//             int temp = ar[j];
+//             ar[j]=ar[j-1];
+//             ar[j-1]=temp;
+//             j--;
+//         }
+//         }
 
-    }
-    public static void main(String[] args) {
+//     }
+//     public static void main(String[] args) {
          
-        int []ar={11,34,56,23,12,9,12};
+//         int []ar={6,34,56,23,12,9,12};
 
-        insertion(ar);
+//         insertion(ar);
 
-        System.out.println(Arrays.toString(ar));
+//         System.out.println(Arrays.toString(ar));
         
      
 
+//     }
+// }
+
+
+// selection sort 
+
+import java.util.*;
+import java.io.*;
+
+
+public class sortingOne {
+   
+    public static void selectionsort(int ar[]){
+
+        for(int i=0;i<ar.length;i++){
+         int  midindex=i;
+
+         for(int j=i+1;j<ar.length;j++){
+
+            if (ar[j]<ar[midindex]) {
+                midindex=j;
+                
+            }
+
+            int temp = ar[j];
+            ar[j]=ar[midindex];
+            ar[midindex]=temp;
+         }
+        }
+    }
+    
+    public static void main(String[] args) {
+        
+        int[] ar={ 23,12,54,65,87,53};
+
+        selectionsort(ar);
+
+        System.out.println(Arrays.toString(ar));
+              
+        
     }
 }
